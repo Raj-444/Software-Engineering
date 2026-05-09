@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course 1 — AI Powered Software Engineering</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Fraunces:wght@400;700;900&display=swap');
+:root{
+  --bg:#0d0008;--card:#150010;--border:#1e0018;
+  --red:#ff3b4e;--orange:#ff8c42;--yellow:#ffd166;--pink:#ff6eb4;
+  --text:#ede0f0;--muted:#7a5a80;--dim:#2a0025;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7}
+
+.hero{padding:48px 20px 32px;text-align:center;border-bottom:1px solid var(--dim);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:300px;background:radial-gradient(ellipse,rgba(255,59,78,.07) 0%,transparent 70%);pointer-events:none}
+.course-tag{display:inline-block;background:rgba(255,59,78,.12);color:var(--red);border:1px solid rgba(255,59,78,.3);padding:4px 16px;border-radius:4px;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(1.6rem,5vw,2.8rem);font-weight:900;line-height:1.1;color:#fff}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero p{color:var(--muted);margin-top:10px;font-size:11px;letter-spacing:1px}
+.meta-row{display:flex;justify-content:center;gap:28px;margin-top:24px;flex-wrap:wrap}
+.meta-item{text-align:center}
+.meta-num{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--orange)}
+.meta-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(13,0,8,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--dim);padding:10px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.sticky-nav::-webkit-scrollbar{display:none}
+.nav-inner{display:inline-flex;gap:5px;align-items:center}
+.nav-pill{display:inline-block;padding:4px 10px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:1px;cursor:pointer;border:1px solid var(--dim);color:var(--muted);text-decoration:none;transition:all .15s}
+.nav-pill:hover{background:var(--red);border-color:var(--red);color:#fff}
+.nav-sep{color:var(--dim);font-size:10px;padding:0 4px}
+
+.container{max-width:880px;margin:0 auto;padding:0 16px 80px}
+
+.part-divider{margin:44px 0 22px;display:flex;align-items:center;gap:14px}
+.part-line{flex:1;height:1px;background:var(--dim)}
+.part-label{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;color:var(--orange);white-space:nowrap}
+
+/* CLASS CARD */
+.class-card{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;transition:border-color .2s}
+.class-card:hover{border-color:rgba(255,59,78,.2)}
+
+.class-header{display:flex;align-items:flex-start;gap:12px;padding:15px 18px;cursor:pointer;background:var(--card);user-select:none}
+.class-num{background:var(--red);color:#fff;font-family:'Fraunces',serif;font-weight:900;font-size:10px;padding:3px 9px;border-radius:4px;white-space:nowrap;margin-top:2px;letter-spacing:1px;flex-shrink:0}
+.class-info{flex:1;min-width:0}
+.class-title{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:5px}
+.class-topics{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.topic-tag{background:var(--dim);color:var(--muted);padding:2px 7px;border-radius:3px;font-size:9px;letter-spacing:.5px}
+.toggle-icon{color:var(--muted);font-size:14px;transition:transform .2s;margin-top:3px;flex-shrink:0}
+.class-card.open .toggle-icon{transform:rotate(180deg)}
+.class-body{display:none;border-top:1px solid var(--border)}
+.class-card.open .class-body{display:block}
+
+/* AI FIRST BOX - most important! */
+.ai-first{margin:16px 18px 0;padding:14px 16px;border-radius:8px;background:rgba(255,110,180,.06);border:1px solid rgba(255,110,180,.25);position:relative}
+.ai-first::before{content:'🤖 AI দিয়ে শেখার উপায়';position:absolute;top:-10px;left:12px;background:var(--card);color:var(--pink);font-size:9px;font-weight:700;letter-spacing:2px;padding:0 6px}
+.ai-first-grid{display:grid;gap:6px;margin-top:4px}
+.ai-step{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,110,180,.1)}
+.ai-step-icon{font-size:14px;flex-shrink:0}
+.ai-step-text{font-size:11px;color:var(--text);line-height:1.5}
+.ai-step-text strong{color:var(--pink)}
+.ai-prompt{display:block;margin-top:5px;background:rgba(0,0,0,.3);border:1px solid rgba(255,110,180,.15);border-radius:4px;padding:6px 10px;font-size:10px;color:#ffb3d9;font-style:italic;line-height:1.5}
+
+/* TOPIC SECTIONS */
+.topic-section{padding:14px 18px;border-bottom:1px solid var(--border)}
+.topic-section:last-child{border-bottom:none}
+.topic-name{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.topic-name::after{content:'';flex:1;height:1px;background:var(--dim)}
+
+.resource-grid{display:grid;gap:5px}
+.resource-item{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:7px 10px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:5px;text-decoration:none;transition:all .15s}
+.resource-item:hover{background:rgba(255,59,78,.05);border-color:rgba(255,59,78,.2)}
+.r-icon{font-size:13px;text-align:center}
+.r-title{color:var(--text);font-size:11px;font-weight:600;display:block}
+.r-sub{color:var(--muted);font-size:10px}
+.r-badge{font-size:9px;padding:2px 7px;border-radius:3px;white-space:nowrap;font-weight:700;letter-spacing:.5px}
+.badge-yt{background:rgba(255,0,0,.12);color:#ff5555;border:1px solid rgba(255,0,0,.2)}
+.badge-free{background:rgba(0,200,100,.08);color:#00c864;border:1px solid rgba(0,200,100,.2)}
+.badge-tool{background:rgba(255,140,66,.08);color:var(--orange);border:1px solid rgba(255,140,66,.2)}
+.badge-read{background:rgba(100,150,255,.08);color:#88aaff;border:1px solid rgba(100,150,255,.2)}
+
+/* PROJECT */
+.project-box{margin:14px 18px 18px;padding:14px 16px;border-radius:7px;background:rgba(255,209,102,.04);border:1px solid rgba(255,209,102,.18)}
+.project-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);font-weight:700;margin-bottom:8px}
+.project-title{font-family:'Fraunces',serif;font-size:.92rem;font-weight:700;color:#fff;margin-bottom:4px}
+.project-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.project-steps{display:flex;flex-direction:column;gap:4px}
+.step{font-size:10px;color:var(--text);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.step-num{background:var(--yellow);color:#000;font-weight:700;padding:1px 5px;border-radius:2px;font-size:9px;margin-top:2px;flex-shrink:0}
+
+.tip-box{margin:0 18px 16px;padding:10px 14px;border-radius:5px;background:rgba(255,59,78,.06);border-left:3px solid var(--red);font-size:11px;color:#ffaab0;line-height:1.6}
+.tip-box strong{color:var(--red)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="course-tag">🔴 COURSE 1 — আগে করো</div>
+  <h1>AI Powered <em>Software</em><br>Engineering</h1>
+  <p>প্রতিটি topic → AI দিয়ে দ্রুত শেখো → free video → project</p>
+  <div class="meta-row">
+    <div class="meta-item"><div class="meta-num">14</div><div class="meta-label">Classes</div></div>
+    <div class="meta-item"><div class="meta-num">4</div><div class="meta-label">Weeks</div></div>
+    <div class="meta-item"><div class="meta-num">৳0</div><div class="meta-label">Cost</div></div>
+    <div class="meta-item"><div class="meta-num">5+</div><div class="meta-label">Projects</div></div>
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <span style="color:var(--red);font-size:9px;letter-spacing:2px">C1→</span>
+    <a href="#c1" class="nav-pill">1</a><a href="#c2" class="nav-pill">2</a><a href="#c3" class="nav-pill">3</a><a href="#c4" class="nav-pill">4</a><a href="#c5" class="nav-pill">5</a><a href="#c6" class="nav-pill">6</a><a href="#c7" class="nav-pill">7</a>
+    <span class="nav-sep">·</span>
+    <a href="#c8" class="nav-pill">8</a><a href="#c9" class="nav-pill">9</a><a href="#c10" class="nav-pill">10</a><a href="#c11" class="nav-pill">11</a><a href="#c12" class="nav-pill">12</a><a href="#c13" class="nav-pill">13</a><a href="#c14" class="nav-pill">14</a>
+  </div>
+</nav>
+
+<div class="container">
+<div class="part-divider"><div class="part-line"></div><div class="part-label">◆ PART 1 — Foundation (Class 1–7)</div><div class="part-line"></div></div>
+
+<!-- CLASS 1 -->
+<div class="class-card open" id="c1">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 1</span>
+    <div class="class-info">
+      <div class="class-title">Overview: Introduction to Software Engineering</div>
+      <div class="class-topics"><span class="topic-tag">SE কী</span><span class="topic-tag">কার জন্য</span><span class="topic-tag">কী device লাগবে</span><span class="topic-tag">Career path</span><span class="topic-tag">কীভাবে শিখবে</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>ChatGPT/Claude কে জিজ্ঞেস করো:</strong><span class="ai-prompt">"আমি software engineering শিখতে চাই, বাংলায় বুঝিয়ে দাও software engineering কী, কী কী career আছে, এবং আমার কোথা থেকে শুরু করা উচিত"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🗺</span><div class="ai-step-text"><strong>Roadmap.sh তে visual roadmap দেখো</strong> — তারপর AI কে জিজ্ঞেস করো কোনটা আগে শিখবে<span class="ai-prompt">"roadmap.sh এর software engineer roadmap দেখলাম, কোন ৫টা skill আগে শেখা সবচেয়ে জরুরি?"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>সময় বাঁচানোর tip:</strong> video দেখার আগে AI কে summary চাও, তারপর যেটা বুঝলে না শুধু সেটা video তে দেখো</div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Software Engineering বোঝা</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=O753uuutqH8" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Software Engineering Explained</span><span class="r-sub">CS Dojo — 12 min, perfect overview</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://roadmap.sh/software-engineer" class="resource-item" target="_blank"><span class="r-icon">🗺</span><div class="r-info"><span class="r-title">Software Engineer Roadmap</span><span class="r-sub">roadmap.sh — visual complete path, ফ্রি</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=ysEN5RaKOlA" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Software Developer Career Guide 2024</span><span class="r-sub">Fireship — 10 min, very motivating</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Mini Task — Class 1</div>
+      <div class="project-title">AI দিয়ে নিজের Learning Plan বানাও</div>
+      <div class="project-desc">ChatGPT/Claude কে বলো তোমার সম্পর্কে, সে তোমার জন্য plan বানিয়ে দেবে।</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI কে বলো: <em>"আমি বাংলাদেশে আছি, দিনে ৩ ঘণ্টা দিতে পারব, ৪ সপ্তাহে software engineering এর basics শিখতে চাই — আমার জন্য day-by-day plan বানাও"</em></div>
+        <div class="step"><span class="step-num">2</span>Notion.so তে free account খুলে plan লিখে রাখো</div>
+        <div class="step"><span class="step-num">3</span>VS Code, Python, Git install করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 2 -->
+<div class="class-card" id="c2">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 2</span>
+    <div class="class-info">
+      <div class="class-title">Software Engineering Fundamentals</div>
+      <div class="class-topics"><span class="topic-tag">SDLC</span><span class="topic-tag">Flowcharts & Algorithms</span><span class="topic-tag">Software Architecture</span><span class="topic-tag">Git & Version Control</span><span class="topic-tag">AI in SE</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>SDLC বুঝতে AI কে বলো:</strong><span class="ai-prompt">"SDLC কী সেটা আমাকে একটা real example দিয়ে বাংলায় বুঝিয়ে দাও — যেমন Facebook বানানোর ক্ষেত্রে SDLC কীভাবে কাজ করেছে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">✏️</span><div class="ai-step-text"><strong>Flowchart AI দিয়ে বানাও:</strong><span class="ai-prompt">"আমাকে একটা flowchart এর text description দাও 'user login করার process' এর জন্য — আমি draw.io তে বানাব"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🌿</span><div class="ai-step-text"><strong>Git শেখার fastest way:</strong> learngitbranching.js.org এ interactive game খেলো — AI কে যেকোনো command জিজ্ঞেস করো বুঝতে না পারলে</div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">SDLC — Software Development Life Cycle</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=i-QyW8D3ei0" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">SDLC Explained Clearly</span><span class="r-sub">Simplilearn — 15 min, examples সহ</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Flowcharts & Algorithms</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=6hfOvs8pY1k" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Flowcharts & Algorithms for Beginners</span><span class="r-sub">step by step, visual examples</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.draw.io" class="resource-item" target="_blank"><span class="r-icon">✏️</span><div class="r-info"><span class="r-title">draw.io — Free Flowchart Tool</span><span class="r-sub">Browser-based, install লাগে না</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Git & Version Control</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=RGOj5yH7evk" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Git and GitHub for Beginners</span><span class="r-sub">freeCodeCamp — 1 hour complete</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://learngitbranching.js.org" class="resource-item" target="_blank"><span class="r-icon">🌿</span><div class="r-info"><span class="r-title">Learn Git Branching — Interactive Game</span><span class="r-sub">সবচেয়ে fun way to learn Git, সম্পূর্ণ ফ্রি</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">AI Tools for Development</div>
+      <div class="resource-grid">
+        <a href="https://cursor.sh" class="resource-item" target="_blank"><span class="r-icon">🤖</span><div class="r-info"><span class="r-title">Cursor AI IDE — Free</span><span class="r-sub">AI-powered code editor, VS Code এর মতো কিন্তু smarter</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=PI6wbEoHtmk" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">AI Tools for Developers 2024</span><span class="r-sub">Cursor, Copilot, ChatGPT — which to use when</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 2</div>
+      <div class="project-title">GitHub Account + First Repository (AI সাহায্যে)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>github.com এ account খোলো</div>
+        <div class="step"><span class="step-num">2</span>AI কে বলো: <em>"Git দিয়ে প্রথম repository বানাতে কী কী command লাগবে step by step বলো"</em></div>
+        <div class="step"><span class="step-num">3</span>draw.io তে একটা flowchart বানাও (চা বানানোর steps)</div>
+        <div class="step"><span class="step-num">4</span>GitHub এ push করো — এটাই তোমার প্রথম commit!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 3 -->
+<div class="class-card" id="c3">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 3</span>
+    <div class="class-info">
+      <div class="class-title">Development Environment Setup</div>
+      <div class="class-topics"><span class="topic-tag">IDE Setup</span><span class="topic-tag">Python Install</span><span class="topic-tag">Database Setup</span><span class="topic-tag">Git Config</span><span class="topic-tag">AI Dev Tools</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🤖</span><div class="ai-step-text"><strong>Cursor IDE ব্যবহার করো — setup এর সময় error হলে:</strong><span class="ai-prompt">"আমি Python install করতে গিয়ে এই error পাচ্ছি: [error message paste করো] — কীভাবে fix করব?"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>Setup checklist AI দিয়ে বানাও:</strong><span class="ai-prompt">"Python AI development এর জন্য একটা complete Windows/Mac setup checklist দাও — সব free tools সহ"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">VS Code + Python Setup</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=KMxo3T_MTvY" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">VS Code Setup for Python</span><span class="r-sub">Corey Schafer — best extensions + settings</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://code.visualstudio.com" class="resource-item" target="_blank"><span class="r-icon">💻</span><div class="r-info"><span class="r-title">VS Code Download — Free</span><span class="r-sub">Windows/Mac/Linux সব চলে</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://cursor.sh" class="resource-item" target="_blank"><span class="r-icon">🤖</span><div class="r-info"><span class="r-title">Cursor AI IDE — Recommended!</span><span class="r-sub">VS Code এর মতো কিন্তু AI built-in, free tier</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Database Setup (SQLite)</div>
+      <div class="resource-grid">
+        <a href="https://sqlitebrowser.org" class="resource-item" target="_blank"><span class="r-icon">🗄</span><div class="r-info"><span class="r-title">DB Browser for SQLite — Free GUI</span><span class="r-sub">Visual database tool, server লাগে না</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=ZFYjv7TEGhA" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">SQLite + DB Browser Setup</span><span class="r-sub">beginner friendly, local database</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 3</div>
+      <div class="project-title">Complete Dev Environment + AI Test</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>VS Code / Cursor install + Python extension</div>
+        <div class="step"><span class="step-num">2</span>Python install: terminal এ <code>python --version</code> check</div>
+        <div class="step"><span class="step-num">3</span>Cursor IDE তে <code>Ctrl+K</code> চাপো → AI কে বলো "write hello world in python"</div>
+        <div class="step"><span class="step-num">4</span>SQLite Browser install + একটা test database বানাও</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 4 -->
+<div class="class-card" id="c4">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 4</span>
+    <div class="class-info">
+      <div class="class-title">Prompt Engineering for Software Development</div>
+      <div class="class-topics"><span class="topic-tag">AI Prompts বোঝা</span><span class="topic-tag">Effective Prompts</span><span class="topic-tag">Code লেখায় AI</span><span class="topic-tag">Response Optimize</span><span class="topic-tag">App এ AI Integrate</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>AI দিয়েই Prompt Engineering শেখো:</strong><span class="ai-prompt">"Prompt engineering এর সবচেয়ে গুরুত্বপূর্ণ ৫টা technique কী কী? প্রতিটার জন্য একটা example দাও যেটা software development এ কাজে লাগে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔧</span><div class="ai-step-text"><strong>Groq ফ্রি API দিয়ে practice করো:</strong> console.groq.com → free account → API key নাও → Python দিয়ে call করো</div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>AI দিয়ে code লেখার golden formula:</strong><span class="ai-prompt">"Python এ [কী বানাতে চাও] বানাতে চাই। Input হবে [কী], Output হবে [কী], Error handle করতে হবে। Clean code লেখো।"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Best Free Prompt Engineering Course</div>
+      <div class="resource-grid">
+        <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Prompt Engineering for Developers</span><span class="r-sub">DeepLearning.AI + OpenAI — সম্পূর্ণ ফ্রি, BEST</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://learnprompting.org/docs/intro" class="resource-item" target="_blank"><span class="r-icon">📖</span><div class="r-info"><span class="r-title">LearnPrompting.org — Free Book</span><span class="r-sub">Zero-shot, Few-shot, Chain-of-Thought সব</span></div><span class="r-badge badge-read">Read</span></a>
+        <a href="https://www.youtube.com/watch?v=1bUy-1hGZpI" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Prompt Engineering Full Guide</span><span class="r-sub">Dave Ebbelaar — practical examples</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Free AI API — Practice করো</div>
+      <div class="resource-grid">
+        <a href="https://console.groq.com" class="resource-item" target="_blank"><span class="r-icon">⚡</span><div class="r-info"><span class="r-title">Groq Cloud — Ultra Fast Free API</span><span class="r-sub">Llama 3 free, দিনে হাজার request করা যায়</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=8DJXKP7fqHg" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Groq API Python Tutorial</span><span class="r-sub">5 min setup, তারপর AI call করতে পারবে</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 4</div>
+      <div class="project-title">AI-Powered Python Script (Groq Free API)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>console.groq.com এ free account খোলো, API key নাও</div>
+        <div class="step"><span class="step-num">2</span><code>pip install groq</code> run করো</div>
+        <div class="step"><span class="step-num">3</span>AI কে বলো: <em>"Groq Python SDK দিয়ে simple Q&A chatbot এর code লেখো"</em></div>
+        <div class="step"><span class="step-num">4</span>Code run করো, GitHub এ push করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 5 -->
+<div class="class-card" id="c5">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 5</span>
+    <div class="class-info">
+      <div class="class-title">Programming Fundamentals with AI Assistance</div>
+      <div class="class-topics"><span class="topic-tag">Syntax & Structure</span><span class="topic-tag">Logic & Algorithms</span><span class="topic-tag">Functions</span><span class="topic-tag">AI দিয়ে Debug</span><span class="topic-tag">Code Optimization</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🐍</span><div class="ai-step-text"><strong>Python শেখার AI shortcut:</strong><span class="ai-prompt">"Python এর variables, loops, conditions, functions — এই ৪টা concept এক সাথে একটা ছোট project বানিয়ে দেখাও যেটা দিয়ে আমি সব শিখতে পারি"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🐛</span><div class="ai-step-text"><strong>Error হলে AI কে দাও:</strong><span class="ai-prompt">"আমার এই Python code এ error হচ্ছে: [code paste করো] Error: [error message] — কী সমস্যা এবং কীভাবে fix করব?"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💡</span><div class="ai-step-text"><strong>Code improve করতে:</strong><span class="ai-prompt">"এই code টা review করো এবং আরো clean, efficient করে লেখো: [code paste করো]"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Python Fundamentals</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Python for Beginners — Full Course</span><span class="r-sub">Programming with Mosh — 6 hours, BEST beginner course</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=rfscVS0vtbw" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Python Crash Course</span><span class="r-sub">freeCodeCamp — 4.5 hours complete</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.hackerrank.com/domains/python" class="resource-item" target="_blank"><span class="r-icon">💪</span><div class="r-info"><span class="r-title">HackerRank Python Practice</span><span class="r-sub">Interactive exercises — শেখার সাথে practice</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Functions & Logic Building</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=9Os0o3wzS_I" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Python Functions Complete Guide</span><span class="r-sub">Corey Schafer — arguments, return, lambda</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=8hly31xKli0" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Algorithms for Beginners</span><span class="r-sub">CS Dojo — visual, simple explanations</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 5</div>
+      <div class="project-title">Calculator + Number Game (AI Assisted)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI কে বলো: <em>"Python দিয়ে basic calculator বানাও, সব operation support করবে, clean code লেখো"</em></div>
+        <div class="step"><span class="step-num">2</span>Code বুঝে নাও — AI কে explain করতে বলো line by line</div>
+        <div class="step"><span class="step-num">3</span>Number guessing game নিজে বানানোর চেষ্টা করো</div>
+        <div class="step"><span class="step-num">4</span>আটকে গেলে AI কে hint চাও — solution না!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 6 -->
+<div class="class-card" id="c6">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 6</span>
+    <div class="class-info">
+      <div class="class-title">Object-Oriented Programming (OOP)</div>
+      <div class="class-topics"><span class="topic-tag">Classes & Objects</span><span class="topic-tag">SOLID Principles</span><span class="topic-tag">Inheritance</span><span class="topic-tag">Polymorphism</span><span class="topic-tag">Encapsulation</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>OOP concept AI দিয়ে বোঝো:</strong><span class="ai-prompt">"OOP এর Class, Object, Inheritance, Polymorphism, Encapsulation — এই ৫টা concept আমাকে একটা bank account example দিয়ে বাংলায় বুঝিয়ে দাও, তারপর Python code দেখাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔍</span><div class="ai-step-text"><strong>SOLID বুঝতে:</strong><span class="ai-prompt">"SOLID principles এর S principle (Single Responsibility) একটা bad code example এবং good code example দিয়ে দেখাও Python এ"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">OOP Complete — Python</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=ZDa-Z5JzLYM" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">OOP in Python — Complete Series</span><span class="r-sub">Corey Schafer — 6 part, BEST OOP tutorial</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=pTB30aXS77U" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">SOLID Principles in Python</span><span class="r-sub">ArjanCodes — clear examples, 20 min</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://realpython.com/python3-object-oriented-programming/" class="resource-item" target="_blank"><span class="r-icon">📖</span><div class="r-info"><span class="r-title">Real Python — OOP Guide</span><span class="r-sub">Free detailed article with full examples</span></div><span class="r-badge badge-read">Read</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 6</div>
+      <div class="project-title">Student Management System (OOP)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI কে বলো: <em>"Student Management System এর OOP design দাও — কোন কোন class লাগবে, কী কী method লাগবে"</em></div>
+        <div class="step"><span class="step-num">2</span>Design দেখে নিজে code করো</div>
+        <div class="step"><span class="step-num">3</span>Add/Remove/Search student করা যাবে</div>
+        <div class="step"><span class="step-num">4</span>GraduateStudent class বানাও Student থেকে inherit করে</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 7 -->
+<div class="class-card" id="c7">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 7</span>
+    <div class="class-info">
+      <div class="class-title">Database Engineering (SQL + Design)</div>
+      <div class="class-topics"><span class="topic-tag">Schema Design</span><span class="topic-tag">Relationships</span><span class="topic-tag">Normalization</span><span class="topic-tag">SQL Queries</span><span class="topic-tag">Joins</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🗄</span><div class="ai-step-text"><strong>Database design AI দিয়ে করো:</strong><span class="ai-prompt">"একটা e-commerce website এর database schema design করো — কোন tables লাগবে, কী কী columns, কীভাবে related — SQL CREATE TABLE statements সহ দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔍</span><div class="ai-step-text"><strong>SQL query বুঝতে না পারলে:</strong><span class="ai-prompt">"এই SQL query টা step by step বাংলায় বুঝিয়ে দাও: SELECT u.name, COUNT(o.id) FROM users u LEFT JOIN orders o ON u.id = o.user_id GROUP BY u.id"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>Practice fastest way:</strong> SQLZoo.net এ exercises করো — আটকে গেলে AI কে hint চাও</div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">SQL শুরু থেকে শেষ</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=HXV3zeQKqGY" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">SQL Full Course for Beginners</span><span class="r-sub">freeCodeCamp — 4 hours complete SQL</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://sqlzoo.net/wiki/SQL_Tutorial" class="resource-item" target="_blank"><span class="r-icon">💪</span><div class="r-info"><span class="r-title">SQLZoo — Interactive SQL Practice</span><span class="r-sub">Browser-based exercises, best way to practice</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.w3schools.com/sql/" class="resource-item" target="_blank"><span class="r-icon">📖</span><div class="r-info"><span class="r-title">W3Schools SQL — Reference + Try it</span><span class="r-sub">সবসময় open রাখো, quick reference</span></div><span class="r-badge badge-read">Read</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Database Design Tools</div>
+      <div class="resource-grid">
+        <a href="https://dbdiagram.io" class="resource-item" target="_blank"><span class="r-icon">🎨</span><div class="r-info"><span class="r-title">dbdiagram.io — Free Schema Designer</span><span class="r-sub">Visual ERD tool, browser-based</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=GFQaEYEc8_8" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Database Design Course</span><span class="r-sub">freeCodeCamp — ERD, normalization complete</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 7</div>
+      <div class="project-title">Library Management Database</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI কে বলো: <em>"Library management system এর complete database schema দাও — Books, Authors, Members, Borrowing tables, সব SQL statements সহ"</em></div>
+        <div class="step"><span class="step-num">2</span>SQLite Browser এ tables create করো</div>
+        <div class="step"><span class="step-num">3</span>Sample data insert করো</div>
+        <div class="step"><span class="step-num">4</span>JOIN দিয়ে query: "কোন member কোন book নিয়েছে"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="part-divider"><div class="part-line"></div><div class="part-label">◆ PART 2 — Building Real Apps (Class 8–14)</div><div class="part-line"></div></div>
+
+<!-- CLASS 8 -->
+<div class="class-card" id="c8">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 8</span>
+    <div class="class-info">
+      <div class="class-title">Software Engineering Design (Cross-Platform UI)</div>
+      <div class="class-topics"><span class="topic-tag">Cross-Platform Dev</span><span class="topic-tag">Flutter</span><span class="topic-tag">UI/UX Design</span><span class="topic-tag">Figma</span><span class="topic-tag">Performance</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🎨</span><div class="ai-step-text"><strong>UI design AI দিয়ে করো:</strong><span class="ai-prompt">"একটা To-Do app এর mobile UI এর জন্য Figma wireframe এর layout describe করো — কোথায় কী থাকবে, color scheme কী হবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💙</span><div class="ai-step-text"><strong>Flutter code AI দিয়ে লেখো:</strong><span class="ai-prompt">"Flutter এ একটা simple To-Do app এর complete code দাও — add, delete, complete task করা যাবে, clean code হবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🐛</span><div class="ai-step-text"><strong>Flutter error হলে:</strong><span class="ai-prompt">"Flutter এ এই error হচ্ছে: [error paste করো] — কীভাবে fix করব?"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Flutter — একটা code, সব platform</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=VPvVD8t02U8" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Flutter Crash Course for Beginners</span><span class="r-sub">Net Ninja — 3 hours, mobile + desktop</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://flutter.dev/learn" class="resource-item" target="_blank"><span class="r-icon">💙</span><div class="r-info"><span class="r-title">Flutter Official Codelabs — Free</span><span class="r-sub">Google এর official tutorial</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">UI/UX Design Basics + Figma</div>
+      <div class="resource-grid">
+        <a href="https://www.figma.com" class="resource-item" target="_blank"><span class="r-icon">🎨</span><div class="r-info"><span class="r-title">Figma — Free Design Tool</span><span class="r-sub">Design করার আগে Figma তে mockup বানাও</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=c9Wg6Cb_YlU" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">UI/UX Design for Beginners</span><span class="r-sub">DesignCourse — color, layout, typography</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 8</div>
+      <div class="project-title">Flutter To-Do App (AI Generated + Self Customized)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>Figma তে AI এর design suggestion দিয়ে UI বানাও</div>
+        <div class="step"><span class="step-num">2</span>AI দিয়ে Flutter base code generate করো</div>
+        <div class="step"><span class="step-num">3</span>Code বুঝে নিজের মতো customize করো</div>
+        <div class="step"><span class="step-num">4</span>Android emulator বা real phone এ test করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 9 -->
+<div class="class-card" id="c9">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 9</span>
+    <div class="class-info">
+      <div class="class-title">Backend API Development (RESTful)</div>
+      <div class="class-topics"><span class="topic-tag">RESTful API Design</span><span class="topic-tag">Authentication</span><span class="topic-tag">Data Validation</span><span class="topic-tag">CRUD Endpoints</span><span class="topic-tag">API Security</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>FastAPI code AI দিয়ে শুরু করো:</strong><span class="ai-prompt">"FastAPI দিয়ে একটা Book Store REST API বানাও — GET, POST, PUT, DELETE endpoints থাকবে, SQLite database use করবে, JWT auth থাকবে — complete working code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔍</span><div class="ai-step-text"><strong>API design বুঝতে:</strong><span class="ai-prompt">"REST API design এর best practices কী কী? Endpoint naming, HTTP methods, status codes — real examples দিয়ে বাংলায় বুঝিয়ে দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🛡</span><div class="ai-step-text"><strong>Security add করতে:</strong><span class="ai-prompt">"আমার এই FastAPI code এ JWT authentication যোগ করো: [code paste করো]"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">FastAPI — Best Python Framework</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=0sOvCWFmrtA" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">FastAPI Tutorial — Full Course</span><span class="r-sub">Sanjeev Thiyagarajan — 7 hours, complete</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://fastapi.tiangolo.com/tutorial/" class="resource-item" target="_blank"><span class="r-icon">⚡</span><div class="r-info"><span class="r-title">FastAPI Official Tutorial</span><span class="r-sub">Best documentation, step by step</span></div><span class="r-badge badge-read">Read</span></a>
+        <a href="https://hoppscotch.io" class="resource-item" target="_blank"><span class="r-icon">🌐</span><div class="r-info"><span class="r-title">Hoppscotch — Free API Testing (Browser)</span><span class="r-sub">Postman এর alternative, install লাগে না</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 9</div>
+      <div class="project-title">Book Store API (AI + Self Modification)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে complete FastAPI code generate করো</div>
+        <div class="step"><span class="step-num">2</span>প্রতিটা line বুঝে নাও — AI কে explain করতে বলো</div>
+        <div class="step"><span class="step-num">3</span>নিজে একটা নতুন endpoint add করো (যেমন: search by author)</div>
+        <div class="step"><span class="step-num">4</span>Hoppscotch দিয়ে সব endpoints test করো</div>
+        <div class="step"><span class="step-num">5</span>GitHub এ push করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 10 -->
+<div class="class-card" id="c10">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 10</span>
+    <div class="class-info">
+      <div class="class-title">Web Application (Frontend + API Integration)</div>
+      <div class="class-topics"><span class="topic-tag">HTML/CSS/JS</span><span class="topic-tag">Responsive Design</span><span class="topic-tag">API Integration</span><span class="topic-tag">JSON & Fetch</span><span class="topic-tag">UI Best Practices</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🌐</span><div class="ai-step-text"><strong>Frontend AI দিয়ে বানাও:</strong><span class="ai-prompt">"Book Store এর frontend বানাও HTML CSS JavaScript দিয়ে — book list দেখাবে, add book form থাকবে, responsive হবে, modern dark theme — complete code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔗</span><div class="ai-step-text"><strong>API connect করতে:</strong><span class="ai-prompt">"JavaScript Fetch API দিয়ে আমার FastAPI backend থেকে data load করার code দাও — loading state, error handling সহ"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🎨</span><div class="ai-step-text"><strong>Design improve করতে:</strong><span class="ai-prompt">"আমার এই HTML/CSS কে আরো modern এবং responsive করো: [code paste করো]"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">HTML + CSS + JavaScript</div>
+      <div class="resource-grid">
+        <a href="https://www.freecodecamp.org/learn/responsive-web-design/" class="resource-item" target="_blank"><span class="r-icon">💻</span><div class="r-info"><span class="r-title">freeCodeCamp — Responsive Web Design</span><span class="r-sub">300 hours content, certificate, সম্পূর্ণ ফ্রি</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=G3e-cpL7ofc" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">HTML + CSS + JS Full Course</span><span class="r-sub">Dave Gray — 7 hours modern approach</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=cuEtnrL9-H0" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Fetch API in JavaScript</span><span class="r-sub">Web Dev Simplified — API call, JSON handle</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 10</div>
+      <div class="project-title">Full Stack Book Store (Frontend + FastAPI)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে complete frontend generate করো</div>
+        <div class="step"><span class="step-num">2</span>Class 9 এর FastAPI backend connect করো</div>
+        <div class="step"><span class="step-num">3</span>Book list load হবে, add করা যাবে, delete করা যাবে</div>
+        <div class="step"><span class="step-num">4</span>Mobile এ open করে দেখো — responsive কিনা</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 11 -->
+<div class="class-card" id="c11">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 11</span>
+    <div class="class-info">
+      <div class="class-title">Cross-Platform App: Mobile + Desktop (Flutter + API)</div>
+      <div class="class-topics"><span class="topic-tag">Flutter + REST API</span><span class="topic-tag">State Management</span><span class="topic-tag">Architecture Patterns</span><span class="topic-tag">Single Codebase</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">📱</span><div class="ai-step-text"><strong>Flutter + API integration AI দিয়ে করো:</strong><span class="ai-prompt">"Flutter app এ HTTP package দিয়ে FastAPI backend এর সাথে connect করার complete code দাও — GET books list, POST new book, error handling সহ"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🏗</span><div class="ai-step-text"><strong>State management বুঝতে:</strong><span class="ai-prompt">"Flutter এ Provider দিয়ে state management কীভাবে করব? Simple example দিয়ে বুঝিয়ে দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Flutter Advanced — API + State</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=1k3MPBqTOu4" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Flutter REST API Integration</span><span class="r-sub">http package, JSON parsing, async/await</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=HQ_ytw58tC4" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Flutter State Management (Provider)</span><span class="r-sub">Must-know for real apps</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 11</div>
+      <div class="project-title">Flutter Book Store App (Mobile + Desktop)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে Flutter app + FastAPI integration code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Login screen + Book list screen বানাও</div>
+        <div class="step"><span class="step-num">3</span>Android phone + Windows/Mac desktop দুটোতেই চালাও</div>
+        <div class="step"><span class="step-num">4</span>GitHub এ push করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 12 -->
+<div class="class-card" id="c12">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 12</span>
+    <div class="class-info">
+      <div class="class-title">Testing, Deployment & DevOps (Docker, CI/CD)</div>
+      <div class="class-topics"><span class="topic-tag">Unit Testing</span><span class="topic-tag">Docker</span><span class="topic-tag">CI/CD</span><span class="topic-tag">Auto Deploy</span><span class="topic-tag">DevOps Basics</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🐳</span><div class="ai-step-text"><strong>Dockerfile AI দিয়ে বানাও:</strong><span class="ai-prompt">"আমার এই FastAPI app এর জন্য Dockerfile লেখো, docker-compose.yml ও লেখো database সহ: [app এর description দাও]"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚙</span><div class="ai-step-text"><strong>GitHub Actions AI দিয়ে setup করো:</strong><span class="ai-prompt">"GitHub Actions workflow file বানাও যেটা main branch এ push হলে automatically Render.com এ deploy করবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🧪</span><div class="ai-step-text"><strong>Tests AI দিয়ে লেখো:</strong><span class="ai-prompt">"আমার এই FastAPI endpoint এর জন্য pytest tests লেখো: [code paste করো]"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Docker + CI/CD</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=fqMOX6JJhGo" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Docker Tutorial for Beginners</span><span class="r-sub">freeCodeCamp — 2 hours complete Docker</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=R8_veQiYBjI" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">GitHub Actions CI/CD Tutorial</span><span class="r-sub">TechWorld with Nana — auto deployment</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://labs.play-with-docker.com" class="resource-item" target="_blank"><span class="r-icon">🐳</span><div class="r-info"><span class="r-title">Play with Docker — Free Browser Lab</span><span class="r-sub">Install ছাড়াই Docker practice</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Free Deploy Platforms</div>
+      <div class="resource-grid">
+        <a href="https://render.com" class="resource-item" target="_blank"><span class="r-icon">☁</span><div class="r-info"><span class="r-title">Render.com — Free Backend Deploy</span><span class="r-sub">FastAPI free deploy, auto SSL</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://railway.app" class="resource-item" target="_blank"><span class="r-icon">🚂</span><div class="r-info"><span class="r-title">Railway — Full Stack + Database (Free)</span><span class="r-sub">Database সহ deploy</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://vercel.com" class="resource-item" target="_blank"><span class="r-icon">▲</span><div class="r-info"><span class="r-title">Vercel — Free Frontend Deploy</span><span class="r-sub">HTML/React এর জন্য best</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 12</div>
+      <div class="project-title">Dockerize + Auto Deploy Book Store App</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে Dockerfile বানাও</div>
+        <div class="step"><span class="step-num">2</span><code>docker build + run</code> locally test করো</div>
+        <div class="step"><span class="step-num">3</span>Render.com এ deploy করো — live URL পাবে!</div>
+        <div class="step"><span class="step-num">4</span>GitHub Actions setup করো — push করলেই auto deploy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 13 -->
+<div class="class-card" id="c13">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 13</span>
+    <div class="class-info">
+      <div class="class-title">Project Deployment, Career Growth & Freelancing</div>
+      <div class="class-topics"><span class="topic-tag">Production Deploy</span><span class="topic-tag">Portfolio বানাও</span><span class="topic-tag">Freelancing শুরু</span><span class="topic-tag">GitHub Profile</span><span class="topic-tag">Networking</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🌐</span><div class="ai-step-text"><strong>Portfolio site AI দিয়ে বানাও:</strong><span class="ai-prompt">"আমার জন্য একটা developer portfolio website বানাও HTML CSS JS দিয়ে — dark theme, modern design, projects section, skills section, contact form — সম্পূর্ণ code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">📝</span><div class="ai-step-text"><strong>GitHub README AI দিয়ে বানাও:</strong><span class="ai-prompt">"আমার GitHub profile README.md বানাও — আমি software + AI engineering শিখছি, Bangladesh তে আছি, এই projects করেছি: [projects list করো]"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💰</span><div class="ai-step-text"><strong>Fiverr gig description AI দিয়ে লেখো:</strong><span class="ai-prompt">"Fiverr এ 'Python FastAPI REST API Development' gig এর জন্য catchy description লেখো যেটা client attract করবে"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Portfolio + Freelancing Resources</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=oYlJR4Le228" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">How to Build a Developer Portfolio</span><span class="r-sub">GitHub + portfolio site guide</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=5GzSuoQFHgE" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Fiverr Guide for Developers</span><span class="r-sub">প্রথম gig কীভাবে বানাবে</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://vercel.com" class="resource-item" target="_blank"><span class="r-icon">▲</span><div class="r-info"><span class="r-title">Vercel — Free Portfolio Hosting</span><span class="r-sub">yourname.vercel.app URL পাবে ফ্রিতে</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 13</div>
+      <div class="project-title">Portfolio Site + Freelancing Profile Ready</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে portfolio site বানাও + Vercel এ deploy করো</div>
+        <div class="step"><span class="step-num">2</span>GitHub profile README update করো</div>
+        <div class="step"><span class="step-num">3</span>LinkedIn profile update করো</div>
+        <div class="step"><span class="step-num">4</span>Fiverr/Upwork এ প্রথম gig তৈরি করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS 14 -->
+<div class="class-card" id="c14">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num">CLASS 14</span>
+    <div class="class-info">
+      <div class="class-title">AI Engineering Bridge — Course 2 এর প্রস্তুতি</div>
+      <div class="class-topics"><span class="topic-tag">ML Introduction</span><span class="topic-tag">Deep Learning</span><span class="topic-tag">NLP Basics</span><span class="topic-tag">AI Real Apps</span><span class="topic-tag">AI Ethics</span></div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🤖</span><div class="ai-step-text"><strong>AI concepts বুঝতে AI কেই জিজ্ঞেস করো:</strong><span class="ai-prompt">"Machine Learning, Deep Learning, NLP, LLM — এই concepts এর মধ্যে পার্থক্য কী? Real life examples দিয়ে বাংলায় বুঝিয়ে দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🚀</span><div class="ai-step-text"><strong>Course 2 এর জন্য প্রস্তুতি:</strong><span class="ai-prompt">"AI Professional Engineering শেখার আগে আমার কোন Python skills solid করা দরকার? Checklist দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">AI/ML Intro Resources</div>
+      <div class="resource-grid">
+        <a href="https://www.coursera.org/specializations/machine-learning-introduction" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Andrew Ng ML Course — Audit Free</span><span class="r-sub">Coursera — "Audit" click করলে ফ্রি</span></div><span class="r-badge badge-free">Free (Audit)</span></a>
+        <a href="https://www.deeplearning.ai/short-courses/" class="resource-item" target="_blank"><span class="r-icon">🤖</span><div class="r-info"><span class="r-title">DeepLearning.AI Short Courses — ALL Free</span><span class="r-sub">LangChain, RAG, Agents — Course 2 এর preview</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🏆 FINAL CAPSTONE — Course 1 সম্পন্ন!</div>
+      <div class="project-title">AI-Powered Full Stack App</div>
+      <div class="project-desc">সব শেখা একটা project এ লাগাও।</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে idea generate করো: <em>"একটা AI-powered web app এর idea দাও যেটা FastAPI + HTML + SQLite দিয়ে বানানো যাবে"</em></div>
+        <div class="step"><span class="step-num">2</span>FastAPI backend + Groq AI integration</div>
+        <div class="step"><span class="step-num">3</span>HTML frontend দিয়ে chat UI</div>
+        <div class="step"><span class="step-num">4</span>Docker করো + Render deploy করো</div>
+        <div class="step"><span class="step-num">5</span>Portfolio এ add করো → এখন Course 2 শুরু করো!</div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>🎉 Course 1 শেষ!</strong> তুমি এখন AI-powered Software Engineer। Python, OOP, SQL, REST API, Flutter, Docker — সব জানো। এখন Course 2 (AI Professional Engineering) শুরু করো — সেখানে LLM, RAG, AI Agents শিখবে!</div>
+  </div>
+</div>
+
+</div>
+<script>
+function toggle(h){h.parentElement.classList.toggle('open')}
+document.getElementById('c1').classList.add('open');
+</script>
+</body>
+</html>
